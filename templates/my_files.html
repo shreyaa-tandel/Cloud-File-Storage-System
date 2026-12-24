@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Files - Cloud Storage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>My Files</h1>
+        <p>Manage Your Uploaded Files</p>
+    </header>
+
+    <main class="home-container">
+
+        <h2>Your Uploaded Files</h2>
+
+        {% if files %}
+            {% for file in files %}
+                <div>
+                    <h3>{{ file.file_name }}</h3>
+
+                    <p>File Size: {{ file.file_size }} bytes</p>
+                    <p>Upload Date: {{ file.upload_date }}</p>
+
+                    <a href="{{ url_for('download_file', file_id=file.id) }}">
+                        Download
+                    </a>
+                    <form action="{{ url_for('delete_file', file_id=file.id) }}"
+      method="POST"
+      onsubmit="return confirm('Are you sure you want to delete this file?');">
+
+    <button type="submit">Delete</button>
+
+</form>
+                </div>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>You have not uploaded any files yet.</p>
+        {% endif %}
+
+        <br>
+        <a href="{{ url_for('upload') }}">Upload New File</a>
+
+        <br><br>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+    </main>
+
+</body>
+</html>

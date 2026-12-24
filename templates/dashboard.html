@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Cloud File Storage</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Cloud File Storage System</h1>
+        <p>Welcome, {{ session['user_name'] }}!</p>
+    </header>
+
+    <main class="home-container">
+
+        <h2>Your Dashboard</h2>
+
+        <p>Manage your files securely in the cloud.</p>
+
+        <div class="buttons">
+            <a href="/upload" class="btn">Upload File</a>
+            <a href="/my-files" class="btn">My Files</a>
+        </div>
+
+        <br>
+
+        <a href="/logout">Logout</a>
+
+    </main>
+
+</body>
+</html>
